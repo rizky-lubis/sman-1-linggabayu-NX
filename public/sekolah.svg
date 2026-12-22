@@ -1,0 +1,45 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#86cfe0"/><stop offset=".68" stop-color="#fff4cc"/></linearGradient>
+<pattern id="class" width="88" height="90" y="296" patternUnits="userSpaceOnUse">
+<path fill="#fff1c7" d="M0 0h88v90H0z"/><path fill="#e9cc9e" d="M0 0h88v46L0 21z"/>
+<path fill="#194c59" d="M18 20h56v45H18z"/><path fill="#50818a" d="M18 65l45-45h11v15L44 65z"/>
+<path stroke="#fff1c7" stroke-width="3" d="M18 32h56M32 20v45m14 0V20m14 0v45"/>
+<path fill="#268574" d="M0 76h88v14H0z"/><path fill="#fffcde" d="M0 0h9v90H0z"/></pattern>
+<g id="tree"><path fill="#385648" d="M-6 0l4-120h5L7 0z"/>
+<path fill="#186658" d="M-4-45Q-84-47-53-99Q-77-133-30-156Q0-224 30-161Q68-147 52-112Q88-57-4-45"/>
+<path fill="#509960" d="M-54-91Q-77-133-30-156Q0-224 30-161Q6-165 10-125Q-18-126-8-91Q-42-103-54-74z"/>
+<path fill="#95b958" d="M-59-119Q-59-147-30-156Q0-224 30-161Q-8-186-18-143Z"/></g>
+<g id="b"><path fill="#226753" d="M0 0q-18-30 15-32 16-43 41-8 41-9 37 40Z"/><path fill="#73a54f" d="M0-7q-18-25 15-25 16-43 41-8-21-5-23 12Q8-30 0-7"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h820v520H0z"/>
+<circle cx="607" cy="130" r="68" fill="#fff2ba"/>
+<path fill="#fffbee" opacity=".8" d="M45 151q16-23 54-21 52-92 117-20 52-10 71 27l92 14zm500 10q15-14 58-18 29-48 68-29 29-70 100-13 41-6 77 27v33z"/>
+<path fill="#89bbad" d="M0 239L128 143l109 51 172-90 196 113 132-75 123 49v197H0"/>
+<path fill="#619c91" d="M0 230l104-54 134 65 171-137-82 108 95-30 123 52 192-92-81 72 204-31v209H0"/>
+<path fill="#347f74" d="M0 269Q117 184 310 265T691 237T960 240v180H0"/>
+<path stroke="#25545a" stroke-width="3" fill="none" d="M276 81q12-1 19 8 7-12 18-12m22-18q9 0 15 6 6-9 15-9m-11 40q8 0 13 5 4-8 13-8"/>
+<path fill="#acc56c" d="M0 366h820v154H0z"/><path fill="#619860" d="M0 382h820v19L0 432z"/>
+<path fill="#edd6ac" d="M415 390h102l170 130H249z"/>
+<use href="#tree" transform="translate(147 375) scale(1.22)"/><use href="#tree" transform="translate(730 375) scale(1.4)"/>
+<path fill="url(#class)" d="M90 296h688v90H90z"/>
+<path fill="#c3563b" d="M68 296l78-76h584l73 76z"/>
+<path fill="#813d32" d="M66 294h738v8H66zM138 215h602v7H138z"/>
+<path fill="#17685f" d="M364 271h204v115H364z"/><path fill="#123e49" d="M394 282h144v104H394z"/>
+<path fill="#efdbab" d="M408 291h116v95H408z"/><path fill="#215261" d="M431 314h70v72h-70z"/>
+<path stroke="#ecce94" stroke-width="3" d="M466 314v72m-35-60h70"/>
+<path fill="#fff6d4" d="M373 264h20v122h-20zm166 0h20v122h-20z"/>
+<path fill="#ffefc4" stroke="#155d57" stroke-width="9" d="M350 266l116-94 116 94z"/>
+<path fill="none" stroke="#843b32" stroke-width="13" d="M322 272l144-115 144 115"/>
+<path fill="none" stroke="#e36f48" stroke-width="7" d="M320 265l146-116 146 116"/>
+<circle cx="466" cy="223" r="19" fill="#fff" stroke="#205457" stroke-width="5"/><path stroke="#205457" stroke-width="3" fill="none" d="M466 210v13l9 5"/>
+<rect x="360" y="261" width="212" height="29" fill="#124856"/><text x="466" y="281" fill="#fff8d8" font-family="Arial,sans-serif" font-size="15" font-weight="bold" text-anchor="middle">SMAN 1 LINGGA BAYU</text>
+<path fill="#bba781" d="M364 386h204v6H364zm-8 8h220v6H356z"/>
+<use href="#tree" transform="translate(80 406) scale(1.52)"/><use href="#tree" transform="translate(803 417) scale(1.86)"/>
+<use href="#b" x="10" y="405"/><use href="#b" x="91" y="405"/><use href="#b" x="175" y="405"/><use href="#b" x="259" y="405"/><use href="#b" x="587" y="405"/><use href="#b" x="670" y="405"/><use href="#b" x="741" y="405"/>
+<path fill="#b64132" d="M263 426h44v12h-44z"/><path stroke="#fdf7df" stroke-width="5" d="M285 426V141"/><circle cx="285" cy="141" r="5" fill="#f5bf48"/>
+<path fill="#fff" d="M283 147c-37-17-70 15-110-3v57c40 18 73-14 110 3z"/><path fill="#e43732" d="M283 147c-37-17-70 15-110-3v29c40 18 73-14 110 3z"/>
+<path fill="#438067" d="M0 417l270 42-185 13 188 48H0zm820 0-190 37 126 6-103 60h167z"/>
+<use href="#b" transform="translate(65 501) scale(1.6)"/><use href="#b" transform="translate(689 478) scale(2)"/>
+</svg>
+

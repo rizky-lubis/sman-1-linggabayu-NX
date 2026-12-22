@@ -1,0 +1,36 @@
+export const schoolInfo = {
+  name: "SMAN 1 Lingga Bayu",
+  shortName: "SMANSA",
+  npsn: "10258041",
+  status: "Negeri",
+  bentukPendidikan: "SMA",
+  jenjang: "DIKMEN",
+  naungan: "Pemerintah Daerah",
+  akreditasi: "B",
+  alamat: {
+    jalan: "Jl. Pendidikan",
+    desa: "Simpang Gambir",
+    kecamatan: "Kecamatan Lingga Bayu",
+    kabupaten: "Kabupaten Mandailing Natal",
+    provinsi: "Sumatera Utara",
+    kodePos: "22983",
+    lengkap:
+      "Jl. Pendidikan, Simpang Gambir, Kecamatan Lingga Bayu, Kabupaten Mandailing Natal, Provinsi Sumatera Utara",
+  },
+  luasTanah: "15.090 m²",
+  sumberListrik: "PLN",
+  email: "bayulingga911@yahoo.co.id",
+  koordinat: {
+    lat: 0.6172,
+    lng: 99.2861,
+  },
+  visi: "Menjadi sekolah unggul yang menghasilkan lulusan berkarakter, kompeten, dan berdaya saing tinggi",
+  misi: [
+    "Meningkatkan kualitas pembelajaran yang berorientasi pada kompetensi dan karakter",
+    "Mengembangkan potensi peserta didik secara optimal melalui kegiatan ekstrakurikuler dan bimbingan konseling",
+    "Menumbuhkan budaya literasi dan numerasi di kalangan peserta didik",
+    "Memperkuat kerja sama dengan orang tua, masyarakat, dan instansi terkait",
+    "Menerapkan manajemen berbasis sekolah yang transparan dan akuntabel",
+  ],
+  motto: "Maju Bersama, Hebat Semua",
+};

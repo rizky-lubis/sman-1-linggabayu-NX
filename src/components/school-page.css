@@ -1,0 +1,342 @@
+.schoolTrail {
+  display: flex;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.profileColumns {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  gap: clamp(32px, 6vw, 82px);
+  margin-top: clamp(36px, 5vw, 64px);
+}
+.profileColumns h2,
+.schoolPage .staffGroup h2 {
+  font-size: clamp(25px, 2.6vw, 34px);
+  margin-bottom: 24px;
+}
+.profileColumns h2:after,
+.schoolPage .staffGroup h2:after {
+  display: block;
+  content: "";
+  width: 52px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--sky);
+  margin-top: 15px;
+}
+.profileColumns .proseProfile {
+  font-size: clamp(16px, 1.45vw, 18px);
+  line-height: 1.85;
+  margin: 0;
+}
+.profileColumns .principal {
+  margin: 28px 0 0;
+  gap: 18px;
+  padding: 18px;
+}
+.profileColumns .principal strong {
+  font-size: 19px;
+}
+.profileColumns .principal img {
+  width: 38%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.profileColumns dl {
+  margin: 0 0 20px;
+}
+.profileColumns dl > div {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.profileColumns dt {
+  width: auto;
+  color: var(--body);
+}
+.profileColumns dd {
+  text-align: right;
+}
+.profileColumns dl > div:first-child {
+  padding-top: 0;
+}
+.schoolPage .staffSearch {
+  padding: 14px;
+  gap: 12px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin: 0 0 26px;
+  flex-wrap: wrap;
+}
+.schoolPage .staffSearch :is(input, select) {
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  height: 50px;
+}
+.schoolPage .staffSearch button {
+  height: 50px;
+  padding: 10px 28px;
+  border-radius: 12px;
+}
+.schoolPage .staffSearch a {
+  padding-inline: 6px;
+  font-size: 14px;
+}
+.schoolPage .staffSearch input {
+  flex: 1 1 230px;
+}
+.schoolPage .directory .staffSearch {
+  margin-top: 28px;
+}
+.schoolPage .staffGroup {
+  margin-top: 42px;
+}
+.schoolPage .directory .staffGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.schoolPage .directory .staffGrid article {
+  padding: 22px;
+  gap: 22px;
+  background: var(--surface);
+  box-shadow: 0 6px 22px #05295507;
+}
+.schoolPage .directory .staffPortrait {
+  width: 96px;
+  border-radius: 50%;
+}
+.schoolPage .directory .staffPortrait span {
+  border: none;
+  font-size: 26px;
+}
+.schoolPage .directory .staffInfo h3 {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.4;
+}
+.schoolPage .staffInfo div {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.staffNumbers {
+  display: flex;
+  gap: clamp(14px, 3vw, 38px);
+  margin-top: 22px;
+}
+.staffNumbers a {
+  color: #d6eeff;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.staffNumbers a + a {
+  border-left: 1px solid #ffffff45;
+  padding-left: clamp(16px, 3vw, 38px);
+}
+.staffNumbers b {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1;
+  color: white;
+}
+.schoolCollection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 34px);
+}
+.schoolCollection article {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow: 0 10px 28px #04295508;
+}
+.schoolCollection .facilityPhoto {
+  aspect-ratio: 16/9;
+}
+.schoolCollection article:first-child {
+  grid-column: 1/-1;
+  border: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  border-radius: 24px;
+}
+.schoolCollection article:first-child .facilityPhoto {
+  grid-column: 2;
+  grid-row: 1;
+  aspect-ratio: auto;
+  min-height: 320px;
+}
+.schoolCollection article:first-child .listingInfo {
+  grid-column: 1;
+  grid-row: 1;
+  padding: clamp(28px, 3.5vw, 48px);
+  align-content: center;
+}
+.listingInfo {
+  padding: clamp(22px, 2.5vw, 32px);
+}
+.listingInfo h2 {
+  font-size: clamp(23px, 2.25vw, 29px);
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+  margin: 0 0 14px;
+}
+.schoolCollection article:first-child h2 {
+  font-size: clamp(27px, 2.85vw, 38px);
+}
+.listingInfo h2:first-child:before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 4px;
+  background: var(--sky);
+  margin-bottom: 19px;
+  border-radius: 3px;
+}
+.schoolCollection article:first-child h2:first-child:before {
+  background: var(--sun);
+}
+.listingInfo p {
+  margin: 0;
+  color: var(--body);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.78;
+  white-space: pre-line;
+}
+.schoolCollection article:first-child p {
+  color: #ecf6ff;
+}
+.placeBadge {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding: 7px 13px;
+  background: var(--sun);
+  color: #052955;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+.placeBadge svg {
+  flex: none;
+}
+.resultMeta,
+.activityFacts {
+  margin: 22px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.resultMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 14px;
+  color: var(--primary);
+}
+.resultMeta time {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+.activityFacts > div {
+  display: block;
+  border: none;
+  padding: 0;
+}
+.activityFacts > div + div {
+  margin-top: 16px;
+}
+.activityFacts dt {
+  width: auto;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 800;
+  color: var(--primary);
+}
+.activityFacts dd {
+  margin: 4px 0 0;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.schoolCollection article:first-child :is(.resultMeta, .activityFacts) {
+  border-color: #ffffff40;
+}
+.schoolCollection article:first-child :is(.resultMeta, .activityFacts dt) {
+  color: #bce6ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .schoolCollection img {
+    transition: transform 0.4s ease;
+  }
+  .schoolCollection .facilityPhoto:is(:hover, :focus-visible) img {
+    transform: scale(1.035);
+  }
+}
+@media (max-width: 850px) {
+  .profileColumns,
+  .schoolPage .directory .staffGrid,
+  .schoolCollection,
+  .schoolCollection article:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .schoolCollection article:first-child .facilityPhoto {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    aspect-ratio: 16/9;
+  }
+  .schoolCollection article:first-child .listingInfo {
+    padding: clamp(23px, 5vw, 40px);
+  }
+  .schoolCollection article,
+  .schoolCollection article:first-child {
+    border-radius: 18px;
+  }
+  .schoolPage .staffSearch select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 660px) {
+  .schoolPage .staffSearch {
+    padding: 10px;
+    gap: 9px;
+  }
+  .schoolPage .staffSearch button {
+    padding: 10px 20px;
+  }
+  .schoolPage .staffSearch input {
+    width: 100%;
+  }
+  .schoolPage .directory .staffGrid article {
+    padding: 16px;
+    gap: 14px;
+  }
+  .schoolPage .directory .staffPortrait {
+    width: clamp(56px, 18vw, 80px);
+  }
+  .schoolPage .directory .staffPortrait span {
+    font-size: 20px;
+  }
+  .profileColumns .principal {
+    display: grid;
+  }
+  .profileColumns .principal img {
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+  .staffNumbers a {
+    font-size: 14px;
+  }
+  .schoolPage .schoolTrail a {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,394 @@
+.agendaLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 40px);
+  align-items: start;
+}
+.monthPanel,
+.schedule {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 10px 32px #06285308;
+  overflow: hidden;
+}
+.monthHead,
+.monthFoot,
+.monthHead > div,
+.monthFoot span,
+.agendaTitle small {
+  display: flex;
+  align-items: center;
+}
+.monthHead,
+.monthFoot {
+  justify-content: space-between;
+}
+.monthHead,
+.agendaTitle {
+  background: linear-gradient(118deg, #052955, #074b89);
+  color: white;
+  padding: 24px 28px;
+}
+.monthHead button {
+  width: 42px;
+  height: 42px;
+  padding: 0 0 4px;
+  background: #ffffff12;
+  border: 1px solid #ffffff50;
+  font-size: 27px;
+  font-weight: 500;
+}
+.monthHead button:hover {
+  background: #ffffff30;
+}
+.monthHead button:disabled {
+  opacity: 0.4;
+}
+.monthHead select {
+  font-size: clamp(17px, 1.58vw, 22px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  background: transparent;
+  color: white;
+  padding: 6px 2px;
+  border: none;
+  cursor: pointer;
+}
+.monthHead option {
+  background: var(--surface);
+  color: var(--ink);
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin: 24px;
+  text-align: center;
+}
+.monthGrid span,
+.monthFoot span {
+  font-size: 14px;
+  color: var(--body);
+  font-weight: 700;
+}
+.monthGrid span {
+  padding-bottom: 10px;
+}
+.monthGrid button {
+  padding: 0;
+  min-height: 42px;
+  height: clamp(46px, 4.6vw, 62px);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  position: relative;
+  border: 2px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+}
+.monthGrid button[aria-current="date"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 800;
+}
+.monthGrid button:hover {
+  background: var(--light);
+}
+.monthGrid button[aria-pressed="true"] {
+  background: #07529b;
+  border-color: #07529b;
+  color: white;
+}
+.monthGrid button[aria-pressed="true"] i {
+  background: var(--sun);
+}
+.monthFoot {
+  margin: 0 24px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.monthFoot span {
+  gap: 9px;
+}
+.monthFoot button {
+  padding: 10px 18px;
+}
+.agendaTitle {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 29px 32px;
+}
+.agendaTitle:after {
+  content: "";
+  position: absolute;
+  right: -54px;
+  bottom: -155px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid #ffffff27;
+  box-shadow:
+    0 0 0 22px #ffffff08,
+    0 0 0 44px #ffffff06;
+  z-index: -1;
+}
+.agendaTitle small {
+  gap: 12px;
+  color: #bce6ff;
+  font-size: 12px;
+}
+.agendaTitle small:before {
+  content: "";
+  width: 28px;
+  height: 3px;
+  background: var(--sun);
+}
+.agendaTitle h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  margin: 9px 0 0;
+}
+.agendaEmpty {
+  padding: clamp(28px, 4vw, 52px) 24px;
+  text-align: center;
+}
+.agendaEmpty p {
+  max-width: 34ch;
+  margin: 10px auto 0;
+  color: var(--body);
+}
+.agendaEmpty a {
+  display: inline-block;
+  margin-top: 20px;
+}
+.schedule h3 {
+  font-size: clamp(19px, 1.7vw, 23px);
+  margin: 10px 0;
+  letter-spacing: -0.025em;
+}
+.schedule article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 24px;
+}
+.schedule article + article {
+  border-top: 1px solid var(--line);
+}
+.schedule article small {
+  letter-spacing: 0.07em;
+}
+.schedule time {
+  display: grid;
+  text-align: center;
+  padding: 10px 12px;
+  background: var(--light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 14px;
+}
+.schedule time b {
+  font-size: 23px;
+  line-height: 1.2;
+}
+.schedule article p {
+  white-space: pre-line;
+  margin: 8px 0 0;
+  color: var(--body);
+}
+.schedule > button {
+  display: block;
+  margin: 0 auto 26px;
+  max-width: 90%;
+}
+@media (max-width: 850px) {
+  .agendaLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .monthGrid button {
+    height: 48px;
+  }
+  .monthPanel,
+  .schedule {
+    border-radius: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .monthHead {
+    padding: 16px 9px;
+  }
+  .monthHead button {
+    width: 36px;
+    height: 38px;
+    flex: none;
+  }
+  .monthHead select {
+    font-size: 16px;
+    padding: 7px 0;
+  }
+  .monthGrid {
+    margin: 18px 8px;
+    gap: 2px;
+  }
+  .monthGrid button {
+    height: 43px;
+    font-size: 14px;
+    border-radius: 11px;
+  }
+  .monthGrid span {
+    font-size: 12px;
+  }
+  .monthFoot {
+    margin: 0 16px;
+    padding: 12px 0;
+  }
+  .agendaTitle {
+    padding: 22px;
+  }
+  .schedule article {
+    padding: 18px 14px;
+    gap: 12px;
+  }
+  .schedule time {
+    padding: 9px;
+  }
+  .agendaEmpty {
+    padding: 24px 16px;
+  }
+}
+
+.agendaLayout {
+  --red: light-dark(#b42339, #ff9cad);
+}
+.monthGrid > span:nth-child(7),
+.monthFoot .redDay,
+.monthGrid button[data-red="true"]:not([aria-pressed="true"]),
+.schedule article[data-kind="holiday"] :is(time, small) {
+  color: var(--red);
+}
+.monthGrid button[data-red="true"][aria-pressed="true"] {
+  background: #a81b34;
+  border-color: #a81b34;
+}
+.monthGrid .dayDots {
+  display: flex;
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  right: 0;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+}
+.agendaLayout i[data-kind] {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex: none;
+}
+.agendaLayout i[data-kind="holiday"] {
+  background: var(--red);
+}
+.agendaLayout i[data-kind="break"] {
+  background: #ea8431;
+}
+.agendaLayout i[data-kind="leave"] {
+  background: #b673e4;
+}
+.agendaLayout i[data-kind="observance"] {
+  background: #04a681;
+}
+.agendaLayout i[data-kind="academic"] {
+  background: #24a6e6;
+}
+.monthGrid .dayDots i {
+  width: 6px;
+  height: 6px;
+}
+.monthGrid [aria-pressed="true"] .dayDots i {
+  background: white;
+}
+.dateKey {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin: 0 24px 22px;
+  font-size: 13px;
+  color: var(--body);
+  font-weight: 600;
+}
+.dateKey span,
+.schedule article small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.calendarSources,
+.calendarLimit {
+  margin: 18px 24px 22px;
+  color: var(--body);
+  font-size: 14px;
+}
+.calendarSources summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 700;
+}
+.calendarSources p {
+  margin-bottom: 0;
+}
+.schedule article {
+  padding: 18px 24px;
+}
+.schedule article h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 6px 0 0;
+}
+.schedule article strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+}
+.eventRange {
+  font-size: 14px;
+  color: var(--body);
+  margin-top: 6px;
+}
+.monthFoot .redDay {
+  font-size: 13px;
+  flex: 1;
+}
+.monthFoot {
+  gap: 12px;
+}
+@media (max-width: 540px) {
+  .dateKey {
+    margin: 0 14px 18px;
+    font-size: 12px;
+    gap: 7px;
+  }
+  .schedule article {
+    padding: 16px 14px;
+  }
+  .schedule article h3 {
+    font-size: 17px;
+  }
+  .schedule article small {
+    font-size: 11px;
+  }
+  .calendarSources {
+    margin: 18px 14px;
+  }
+  .monthFoot .redDay {
+    font-size: 12px;
+  }
+  .monthFoot button {
+    padding: 9px 12px;
+  }
+}
