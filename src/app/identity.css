@@ -168,3 +168,103 @@ header .brand small {
     column-gap: 4px;
   }
 }
+
+/* Compact touch navigation. Submenus replace the first level. */
+@media (max-width: 1090px) {
+  #nav.open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    inset: calc(100% + 6px) max(10px, 3vw) auto auto;
+    width: min(372px, 94vw);
+    max-height: min(35dvh, 252px);
+    padding: 8px;
+    gap: 3px 5px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    box-shadow: 0 8px 28px #031d4433;
+    overflow-y: auto;
+    scroll-padding: 8px;
+    scrollbar-width: thin;
+  }
+  #nav.open a,
+  #nav.open .group button {
+    display: flex;
+    align-items: center;
+    padding: 6px 11px;
+    min-height: 44px;
+    font-size: 13px;
+    line-height: 1.35;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+  }
+  #nav.open a:is(:hover, [aria-current]):not(:last-child),
+  #nav.open .group button,
+  #nav.open .dropdown a[aria-current] {
+    background: var(--light);
+    color: var(--primary);
+  }
+  #nav.open > a:last-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  #nav.open .group button span {
+    transform: rotate(-45deg);
+    flex: none;
+  }
+  #nav.open[data-sub] > :not([data-selected]) {
+    display: none;
+  }
+  #nav.open .group[data-selected] {
+    grid-column: 1 / -1;
+  }
+  #nav.open .group[data-selected] button {
+    justify-content: flex-start;
+    gap: 12px;
+    font-weight: 800;
+  }
+  #nav.open .group[data-selected] button span {
+    order: -1;
+    transform: rotate(135deg);
+  }
+  #nav.open .dropdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 5px;
+    margin-top: 3px;
+    padding: 0;
+    background: transparent;
+  }
+  #nav.open .dropdown a:hover {
+    background: var(--light);
+  }
+}
+@media (max-width: 1000px) {
+  .adminSide #adminLinks[data-open="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: min(30dvh, 256px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border-top: 1px solid #ffffff35;
+    padding-block: 5px;
+  }
+  .adminSide #adminLinks a {
+    padding: 6px;
+    min-height: 44px;
+    line-height: 1.35;
+    gap: 7px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 520px) and (max-width: 1090px) {
+  #nav.open {
+    width: min(590px, 94vw);
+    max-height: 42dvh;
+  }
+  #nav.open,
+  #nav.open .dropdown,
+  .adminSide #adminLinks[data-open="true"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

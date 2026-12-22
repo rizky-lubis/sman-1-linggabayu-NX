@@ -38,7 +38,19 @@ export default function Sidebar({ role }: { role: string }) {
   const path = usePathname(),
     [open, toggle] = useState(false);
   return (
-    <aside className="adminSide">
+    <aside
+      className="adminSide"
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          e.currentTarget.querySelector("button")?.focus();
+          toggle(false);
+        }
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          toggle(false);
+      }}
+    >
       <strong>Ruang pengelola</strong>
       <button
         aria-controls="adminLinks"
