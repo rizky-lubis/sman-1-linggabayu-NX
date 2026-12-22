@@ -79,4 +79,4 @@ Situs aktif di https://sman-1-linggabayu-nx.vercel.app dan admin di /admin. Proy
 
 Pada Vercel, konten dan akun tersimpan di school/content.json, gambar di school/media/ dan statistik di school/traffic.json. Cadangan admin menyimpan referensi foto. Unduh cadangan secara berkala ke lokasi pribadi. Perubahan konten online dan lokal berjalan terpisah. Hindari menimpa konten produksi dengan salinan lokal.
 
-Untuk rilis ulang dari folder Next.js yang telah ditautkan, jalankan npm run build, lalu vercel deploy --prod. Periksa nama proyek sebelum menerapkan rilis. Deploy otomatis dari GitHub belum terhubung. Pastikan versi kode yang dirilis memuat src/data/cloud.ts dan dependensi @vercel/blob. Jangan mengunggah storage, arsip cadangan, atau .env.local.
+Vercel terhubung ke repositori rizky-lubis/sman-1-linggabayu-NX. Setiap push ke cabang main memicu deployment produksi. Jalankan npm run build sebelum push. Periksa status Ready dan cocokkan commit di dasbor Vercel sebelum membagikan tautan situs. Pastikan versi kode yang dirilis memuat src/data/cloud.ts dan dependensi @vercel/blob. Jangan mengunggah storage, arsip cadangan, atau .env.local.
