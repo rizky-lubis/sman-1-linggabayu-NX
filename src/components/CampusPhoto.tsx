@@ -2,8 +2,8 @@ import Image from "next/image";
 import { media } from "@/data/media";
 import { photoUrl } from "@/data/photos";
 
-export default function CampusPhoto({ section }: { section: string }) {
-  const data = media();
+export default async function CampusPhoto({ section }: { section: string }) {
+  const data = await media();
   const photo = data.photos.find((p) => p.section === section);
   const id =
     section === "about" || section === "hero" ? data[section] : photo?.id;

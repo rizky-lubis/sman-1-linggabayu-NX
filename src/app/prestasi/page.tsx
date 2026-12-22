@@ -15,7 +15,7 @@ export default async function Prestasi({
       .slice(0, 100),
     tahun = String(params.tahun ?? ""),
     tingkat = String(params.tingkat ?? "");
-  const all = achievements();
+  const all = await achievements();
   const items = all.filter(
     (a) =>
       (!tahun || a.date.slice(0, 4) === tahun) &&

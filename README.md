@@ -72,3 +72,11 @@ Statistik menghitung tampilan halaman publik dan perkiraan browser unik harian. 
 Buka /admin/cadangan sebagai pemilik. Pilih Buat cadangan sekarang, unduh dan simpan berkas .json.gz di tempat privat terpisah dari server. Berkas memuat foto dan draf serta tidak dienkripsi. Hindari penyuntingan bersamaan saat pemulihan. Pilih versi dari riwayat, buka Pulihkan, centang konfirmasi lalu pilih Pulihkan konten. Sistem menyimpan salinan konten sebelumnya secara otomatis. Periksa ruang disk dan hapus versi lama hanya setelah memastikan salinan terpisah dapat digunakan.
 
 Untuk menggunakan salinan unduhan di instalasi baru, salin berkas yang berasal dari server tepercaya ke subfolder backups dalam SCHOOL_DATA dengan nama aslinya. Buka kembali halaman cadangan dan pilih versi tersebut. Cadangan konten tidak mencakup accounts.json, traffic.json atau kunci pemilik. Tetap buat cadangan lengkap direktori data untuk pemulihan seluruh layanan dan simpan konfigurasi rahasia secara terpisah.
+
+## Produksi Vercel
+
+Situs aktif di https://sman-1-linggabayu-nx.vercel.app dan admin di /admin. Proyek sman-1-linggabayu-nx menggunakan wilayah sin1. Simpan SCHOOL_ADMIN_KEY sebagai rahasia produksi. Penyimpanan privat linggabayu-nx-data menyediakan BLOB_READ_WRITE_TOKEN. Jangan menyalin token produksi ke browser, repositori, lingkungan pratinjau atau pengujian.
+
+Pada Vercel, konten dan akun tersimpan di school/content.json, gambar di school/media/ dan statistik di school/traffic.json. Cadangan admin menyimpan referensi foto. Unduh cadangan secara berkala ke lokasi pribadi. Perubahan konten online dan lokal berjalan terpisah. Hindari menimpa konten produksi dengan salinan lokal.
+
+Untuk rilis ulang dari folder Next.js yang telah ditautkan, jalankan npm run build, lalu vercel deploy --prod. Periksa nama proyek sebelum menerapkan rilis. Deploy otomatis dari GitHub belum terhubung. Pastikan versi kode yang dirilis memuat src/data/cloud.ts dan dependensi @vercel/blob. Jangan mengunggah storage, arsip cadangan, atau .env.local.

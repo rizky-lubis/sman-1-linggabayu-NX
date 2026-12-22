@@ -19,8 +19,8 @@ const steps = [
     "Ikuti petunjuk di portal provinsi. Simpan bukti pendaftaran untuk memeriksa hasil seleksi.",
   ],
 ];
-export default function Page() {
-  const s = profile();
+export default async function Page() {
+  const s = await profile();
   return (
     <SchoolPage title="Penerimaan murid baru">
       <section className={styles.vision + " infoBanner"}>

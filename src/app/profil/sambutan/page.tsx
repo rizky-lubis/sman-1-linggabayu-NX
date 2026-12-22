@@ -5,9 +5,9 @@ import { media } from "@/data/media";
 import { photoUrl } from "@/data/photos";
 import styles from "../profile.module.css";
 export const metadata = { title: "Sambutan kepala sekolah" };
-export default function Page() {
-  const school = profile(),
-    { portrait } = media();
+export default async function Page() {
+  const school = await profile(),
+    { portrait } = await media();
   const paragraphs = school.welcome
     .trim()
     .split(/\r?\n\s*\r?\n/)

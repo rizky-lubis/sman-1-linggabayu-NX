@@ -59,11 +59,11 @@ function Stories({
     </section>
   );
 }
-export default function Home() {
-  const upcoming = events().find((e) => e.date >= today());
-  const posts = publishedPosts();
-  const s = profile();
-  const { hero, photos, about } = media();
+export default async function Home() {
+  const upcoming = (await events()).find((e) => e.date >= today());
+  const posts = await publishedPosts();
+  const s = await profile();
+  const { hero, photos, about } = await media();
   const livePhotos = new Set(photos.map((p) => p.id));
   const student = (p: Post) =>
     p.category === "Prestasi" || p.category === "Ekstrakurikuler";

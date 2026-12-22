@@ -1,4 +1,5 @@
 import "server-only";
+import { query, mutate } from "./cloud";
 import { cookies } from "next/headers";
 import {
   createHmac,
@@ -17,7 +18,7 @@ type Account = {
   salt: string;
   hash: string;
 };
-export const accounts = () => read<Account[]>("accounts.json", []);
+const accountsSync = () => read<Account[]>("accounts.json", []);
 const key = process.env.SCHOOL_ADMIN_KEY || "";
 const cookie = "sekolah_session";
 const sign = (v: string) =>
@@ -40,7 +41,9 @@ export async function session(): Promise<{ name: string; role: Role } | null> {
   )
     return null;
   if (id === "owner") return { name: "Pemilik", role: "owner" };
-  const a = accounts().find((a) => a.id === id && a.version === version);
+  const a = (await accounts()).find(
+    (a) => a.id === id && a.version === version,
+  );
   return a ? { name: a.name, role: a.role } : null;
 }
 export async function allowed(level: Role = "editor") {
@@ -60,7 +63,7 @@ export async function authenticate(data: FormData) {
   let id = "owner",
     version = "1";
   if (name) {
-    const account = accounts().find((a) => a.name === name);
+    const account = (await accounts()).find((a) => a.name === name);
     const hash = scryptSync(password, account?.salt || "unavailable", 64);
     if (!account || !timingSafeEqual(hash, Buffer.from(account.hash, "hex")))
       return false;
@@ -77,8 +80,8 @@ export async function authenticate(data: FormData) {
   });
   return true;
 }
-export function changeAccount(data: FormData) {
-  const list = accounts(),
+function changeAccountSync(data: FormData) {
+  const list = accountsSync(),
     id = field(data, "id"),
     old = list.find((a) => a.id === id);
   if (id && (!old || old.version !== field(data, "version"))) return "conflict";
@@ -112,3 +115,6 @@ export function changeAccount(data: FormData) {
   ]);
   return "saved";
 }
+
+export const accounts = query(accountsSync);
+export const changeAccount = mutate(changeAccountSync);

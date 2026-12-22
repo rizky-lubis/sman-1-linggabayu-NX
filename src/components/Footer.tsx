@@ -2,8 +2,8 @@ import { Theme } from "./Experience";
 import Crest from "./Crest";
 import Link from "next/link";
 import { profile } from "@/data/profile";
-export default function Footer({ logo }: { logo: string }) {
-  const s = profile();
+export default async function Footer({ logo }: { logo: string }) {
+  const s = await profile();
   return (
     <footer>
       <div className="wrap foot">

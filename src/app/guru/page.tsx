@@ -10,13 +10,13 @@ export default async function Directory({
 }: {
   searchParams: Promise<Query>;
 }) {
-  const { all, results, q, group } = filterStaff(await searchParams);
+  const { all, results, q, group } = await filterStaff(await searchParams);
   return (
     <SchoolPage title="Guru dan Tenaga Kependidikan" back="/profil">
       <section className={styles.vision}>
         <div className={styles.statement}>
           <h2>Direktori sekolah</h2>
-          <p>{profile().name}</p>
+          <p>{(await profile()).name}</p>
           {all.length > 0 && (
             <div className="staffNumbers">
               {["Guru", "Tenaga Kependidikan"].map((label) => (

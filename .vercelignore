@@ -1,0 +1,10 @@
+.env*
+.vercel
+storage
+backup-*.zip
+*.log
+.next
+node_modules
+.git
+*.tsbuildinfo
+scripts/check.mjs

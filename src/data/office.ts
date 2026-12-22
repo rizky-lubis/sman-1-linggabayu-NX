@@ -1,4 +1,5 @@
 import "server-only";
+import { query, mutate, current } from "./cloud";
 import { readFileSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
@@ -10,6 +11,8 @@ export function location(file: string) {
   );
 }
 export function read<T>(file: string, fallback: T): T {
+  const state = current();
+  if (state) return (state.docs[file] as T) ?? fallback;
   try {
     return JSON.parse(
       readFileSync(/* turbopackIgnore: true */ location(file), "utf8"),
@@ -29,6 +32,11 @@ export function put(file: string, data: Buffer) {
   renameSync(/* turbopackIgnore: true */ tmp, dest);
 }
 export function write(file: string, value: unknown) {
+  const state = current();
+  if (state) {
+    state.docs[file] = value;
+    return;
+  }
   put(file, Buffer.from(JSON.stringify(value)));
 }
 export function today() {
@@ -43,16 +51,16 @@ export type EventItem = {
   place: string;
   note: string;
 };
-export function events() {
+function eventsSync() {
   return read<EventItem[]>("agenda.json", []).sort((a, b) =>
     (a.date + a.time).localeCompare(b.date + b.time),
   );
 }
 export const field = (data: FormData, key: string) =>
   String(data.get(key) ?? "").trim();
-export function changeEvent(data: FormData) {
+function changeEventSync(data: FormData) {
   const value = (key: string) => field(data, key);
-  const list = events(),
+  const list = eventsSync(),
     id = value("id"),
     old = list.find((e) => e.id === id);
   if (id && (!old || old.version !== value("version"))) return "conflict";
@@ -94,3 +102,6 @@ export function changeEvent(data: FormData) {
   ]);
   return "saved";
 }
+
+export const events = query(eventsSync);
+export const changeEvent = mutate(changeEventSync);

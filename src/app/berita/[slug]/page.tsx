@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 async function get({ params }: Props) {
   const { slug } = await params;
-  return publishedPosts().find((p) => p.slug === slug) ?? notFound();
+  return (await publishedPosts()).find((p) => p.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
   const post = await get(props);
@@ -25,7 +25,7 @@ export async function generateMetadata(props: Props) {
 export default async function Detail(props: Props) {
   const post = await get(props);
   const photo = post.photoId
-    ? media().photos.find((p) => p.id === post.photoId)
+    ? (await media()).photos.find((p) => p.id === post.photoId)
     : undefined;
   return (
     <article className={"wrap " + styles.page}>

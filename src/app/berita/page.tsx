@@ -20,7 +20,7 @@ export default async function News({
   ].includes(String(params.jenis))
     ? String(params.jenis)
     : "";
-  const posts = publishedPosts().filter(
+  const posts = (await publishedPosts()).filter(
     (p) =>
       (!jenis || p.category === jenis) &&
       (p.title + " " + p.body).toLowerCase().includes(q.toLowerCase()),

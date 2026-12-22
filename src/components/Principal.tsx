@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { media } from "@/data/media";
 import { photoUrl } from "@/data/photos";
-export default function Principal({
+export default async function Principal({
   name,
   summary = false,
 }: {
   name: string;
   summary?: boolean;
 }) {
-  const { portrait } = media();
+  const { portrait } = await media();
   if (!name && !portrait) return null;
   return (
     <div className="principal">

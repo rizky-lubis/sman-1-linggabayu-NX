@@ -37,16 +37,16 @@ export default async function Admin({
   const { edit, status, akses } = await searchParams;
   const user = await session(),
     logged = !!user;
-  const data = media();
-  const hasAccounts = !logged && accounts().length > 0;
+  const data = await media();
+  const hasAccounts = !logged && (await accounts()).length > 0;
   const account = hasAccounts && akses === "akun";
   const photos = data?.photos ?? [];
-  const posts = logged ? allPosts() : [];
+  const posts = logged ? await allPosts() : [];
   const published = posts.filter((p) => p.published).length;
   const metrics = [
     ["Tulisan terbit", published, "#posts"],
     ["Draf", posts.length - published, "#posts"],
-    ["Agenda", logged ? events().length : 0, "/admin/agenda"],
+    ["Agenda", logged ? (await events()).length : 0, "/admin/agenda"],
     ["Foto galeri", photos.length, "/admin/media"],
     ["Guru & tendik", data?.staff?.length ?? 0, "/admin/guru"],
     ["Fasilitas", data?.facilities?.length ?? 0, "/admin/fasilitas"],

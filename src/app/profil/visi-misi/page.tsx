@@ -5,8 +5,8 @@ import styles from "../profile.module.css";
 
 export const metadata = { title: "Visi dan misi" };
 
-export default function Page() {
-  const school = profile();
+export default async function Page() {
+  const school = await profile();
   const missions = school.misi
     .split("\n")
     .map((line) => line.trim())

@@ -7,7 +7,7 @@ export async function GET(
   { params }: { params: Promise<{ name: string }> },
 ) {
   const { name } = await params;
-  const image = readPhoto(name);
+  const image = await readPhoto(name);
   if (!image) return new Response(null, { status: 404 });
   const requested = Number(new URL(request.url).searchParams.get("w"));
   const width = [360, 828, 1280].includes(requested) ? requested : 0;
@@ -15,6 +15,7 @@ export async function GET(
   const headers = {
     "Content-Type": "image/webp",
     "Cache-Control": "private, no-cache",
+    "Vercel-CDN-Cache-Control": "public, max-age=120",
     "X-Content-Type-Options": "nosniff",
     ETag: 'W/"' + key + '"',
   };

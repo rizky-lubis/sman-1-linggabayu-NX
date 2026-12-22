@@ -5,8 +5,8 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import styles from "./profile.module.css";
 export const metadata = { title: "Profil sekolah" };
-export default function Page() {
-  const s = profile();
+export default async function Page() {
+  const s = await profile();
   return (
     <SchoolPage title="Profil sekolah">
       <section className={styles.vision}>

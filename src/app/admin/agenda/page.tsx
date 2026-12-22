@@ -12,7 +12,7 @@ export default async function Agenda({
 }) {
   if (!(await allowed())) redirect("/admin");
   const { edit, status } = await searchParams,
-    list = events(),
+    list = await events(),
     item = list.find((a) => a.id === edit);
   return (
     <section className="paper manage work">

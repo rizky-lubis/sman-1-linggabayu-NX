@@ -4,8 +4,8 @@ import { media } from "@/data/media";
 import { photoUrl } from "@/data/photos";
 import { dateLabel, type Post } from "@/data/news";
 import styles from "../profil/profile.module.css";
-export default function NewsFeed({ posts }: { posts: Post[] }) {
-  const photos = new Set(media().photos.map((p) => p.id));
+export default async function NewsFeed({ posts }: { posts: Post[] }) {
+  const photos = new Set((await media()).photos.map((p) => p.id));
   const [lead, ...rest] = posts;
   if (!lead)
     return (

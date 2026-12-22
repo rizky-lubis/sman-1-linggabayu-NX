@@ -25,7 +25,7 @@ export async function save(data: FormData) {
   if (!(await allowed())) redirect("/admin?status=gagal");
   let status;
   try {
-    status = savePost(data);
+    status = await savePost(data);
   } catch {
     status = "disk";
   }

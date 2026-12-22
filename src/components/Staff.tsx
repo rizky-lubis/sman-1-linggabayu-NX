@@ -9,8 +9,8 @@ export type Query = {
   edit?: string;
   status?: string;
 };
-export function filterStaff(params: Query) {
-  const all = staffList();
+export async function filterStaff(params: Query) {
+  const all = await staffList();
   const q = String(params.q ?? "")
     .trim()
     .slice(0, 100);

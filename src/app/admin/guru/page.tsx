@@ -30,7 +30,7 @@ export default async function ManageStaff({
 }) {
   if (!(await authorized())) redirect("/admin");
   const params = await searchParams;
-  const { all, results, q, group } = filterStaff(params);
+  const { all, results, q, group } = await filterStaff(params);
   const m = all.find((item) => item.id === params.edit);
   const status = params.status;
   return (

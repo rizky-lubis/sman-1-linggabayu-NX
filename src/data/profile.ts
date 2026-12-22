@@ -1,4 +1,5 @@
 import "server-only";
+import { query, mutate, current } from "./cloud";
 import { mkdirSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
@@ -70,7 +71,14 @@ export const fields: Record<Section, Definition[]> = {
 const folder = process.env.SCHOOL_DATA || path.join(process.cwd(), "storage");
 const file = path.join(/* turbopackIgnore: true */ folder, "profile.json");
 type Profile = typeof defaults & { versions: Partial<Record<Section, string>> };
-export function profile(): Profile {
+function profileSync(): Profile {
+  const state = current();
+  if (state)
+    return {
+      ...defaults,
+      versions: {},
+      ...(state.docs["profile.json"] as Partial<Profile>),
+    };
   try {
     return {
       ...defaults,
@@ -83,8 +91,8 @@ export function profile(): Profile {
     throw e;
   }
 }
-export function saveProfile(section: Section, data: FormData) {
-  const p = profile();
+function saveProfileSync(section: Section, data: FormData) {
+  const p = profileSync();
   if ((p.versions[section] || "initial") !== data.get("version"))
     return "conflict";
   for (const [key, , limit] of fields[section]) {
@@ -115,9 +123,17 @@ export function saveProfile(section: Section, data: FormData) {
       .filter(Boolean)
       .join("\n");
   p.versions[section] = randomUUID();
+  const state = current();
+  if (state) {
+    state.docs["profile.json"] = p;
+    return "saved";
+  }
   mkdirSync(folder, { recursive: true });
   const tmp = file + "." + p.versions[section] + ".tmp";
   writeFileSync(tmp, JSON.stringify(p, null, 2));
   renameSync(tmp, file);
   return "saved";
 }
+
+export const profile = query(profileSync);
+export const saveProfile = mutate(saveProfileSync);

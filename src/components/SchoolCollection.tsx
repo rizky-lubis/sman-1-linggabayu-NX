@@ -4,8 +4,8 @@ import { dateLabel } from "@/data/news";
 import type { Achievement, facilities, clubs } from "@/data/media";
 import styles from "@/app/profil/profile.module.css";
 type Listing =
-  | ReturnType<typeof facilities>[number]
-  | ReturnType<typeof clubs>[number]
+  | Awaited<ReturnType<typeof facilities>>[number]
+  | Awaited<ReturnType<typeof clubs>>[number]
   | Achievement;
 function Details({ item }: { item: Listing }) {
   if ("competition" in item)

@@ -13,7 +13,7 @@ export default async function Activities({
   const q = String((await searchParams).q ?? "")
     .trim()
     .slice(0, 100);
-  const all = clubs();
+  const all = await clubs();
   const items = all.filter((item) =>
     [item.name, item.advisor, item.schedule]
       .join(" ")

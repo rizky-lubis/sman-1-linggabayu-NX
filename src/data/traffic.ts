@@ -1,4 +1,5 @@
 import "server-only";
+import { query, mutate } from "./cloud";
 import { createHash } from "node:crypto";
 import { read, write, today } from "./office";
 type Day = { views: number; unique: number };
@@ -6,7 +7,7 @@ type Traffic = { days: Record<string, Day>; date: string; keys: string[] };
 function traffic() {
   return read<Traffic>("traffic.json", { days: {}, date: "", keys: [] });
 }
-export function count(id: string) {
+function countSync(id: string) {
   const t = traffic(),
     date = today();
   if (t.date !== date) {
@@ -31,7 +32,7 @@ export function count(id: string) {
   }
   write("traffic.json", t);
 }
-export function series() {
+function seriesSync() {
   const { days } = traffic(),
     date = today();
   return Array.from({ length: 7 }, (_, i) => {
@@ -41,3 +42,6 @@ export function series() {
     return { day, ...(days[day] ?? { views: 0, unique: 0 }) };
   });
 }
+
+export const series = query(seriesSync, "traffic");
+export const count = mutate(countSync, "traffic");

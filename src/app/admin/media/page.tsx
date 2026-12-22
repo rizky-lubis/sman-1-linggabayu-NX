@@ -57,7 +57,7 @@ export default async function Manage({
 }) {
   if (!(await authorized())) redirect("/admin");
   const { edit, status } = await searchParams;
-  const data = media();
+  const data = await media();
   const selected = data.photos.find((p) => p.id === edit);
 
   return (

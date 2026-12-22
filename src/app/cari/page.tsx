@@ -4,9 +4,9 @@ import { profile } from "@/data/profile";
 import { publishedPosts } from "@/data/news";
 export const metadata = { title: "Cari informasi", robots: { index: false } };
 type Result = { title: string; href: string; group: string; text: string };
-function search(q: string) {
-  const s = profile(),
-    m = media();
+async function search(q: string) {
+  const s = await profile(),
+    m = await media();
   const rows: Result[] = [];
   const add = (
     group: string,
@@ -55,7 +55,7 @@ function search(q: string) {
     ["/galeri", "Galeri kegiatan"],
   ])
     add("Direktori", href, title);
-  for (const p of publishedPosts())
+  for (const p of await publishedPosts())
     add(p.category, "/berita/" + p.slug, p.title, p.body);
   for (const p of m.staff ?? [])
     add(
@@ -108,7 +108,7 @@ export default async function SearchPage({
   const q = String((await searchParams).q ?? "")
     .trim()
     .slice(0, 100);
-  const results = q ? search(q) : [];
+  const results = q ? await search(q) : [];
   return (
     <section className="paper siteSearch">
       <h1>Cari informasi</h1>

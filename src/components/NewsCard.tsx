@@ -3,8 +3,8 @@ import { media } from "@/data/media";
 import { photoUrl } from "@/data/photos";
 import Link from "next/link";
 import { dateLabel, type Post } from "@/data/news";
-export function List({ posts }: { posts: Post[] }) {
-  const photos = new Set(media().photos.map((p) => p.id));
+export async function List({ posts }: { posts: Post[] }) {
+  const photos = new Set((await media()).photos.map((p) => p.id));
   return posts.length ? (
     posts.map((p) => (
       <Link className="row" href={"/berita/" + p.slug} key={p.slug}>

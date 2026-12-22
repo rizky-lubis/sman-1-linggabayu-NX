@@ -11,7 +11,7 @@ export default async function Backups({
 }) {
   if (!(await allowed("owner"))) redirect("/admin");
   const { status } = await searchParams,
-    list = backups();
+    list = await backups();
   return (
     <section className="paper manage work">
       <small>Ruang pemilik</small>

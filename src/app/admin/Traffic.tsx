@@ -1,6 +1,6 @@
 import { series } from "@/data/traffic";
-export default function Traffic() {
-  const days = series(),
+export default async function Traffic() {
+  const days = await series(),
     last = days[6],
     max = Math.max(1, ...days.map((d) => d.views));
   return (

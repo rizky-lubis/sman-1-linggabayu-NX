@@ -8,12 +8,12 @@ async function run(
   role: Role,
   path: string,
   data: FormData,
-  change: (form: FormData) => string,
+  change: (form: FormData) => Promise<string>,
 ) {
   if (!(await allowed(role))) redirect("/admin?status=gagal");
   let status;
   try {
-    status = change(data);
+    status = await change(data);
   } catch {
     status = "disk";
   }

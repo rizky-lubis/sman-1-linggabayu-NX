@@ -1,4 +1,5 @@
 import "server-only";
+import { query, mutate, current, changeArchive, bytes } from "./cloud";
 import { readdirSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { createHash, randomUUID } from "node:crypto";
@@ -17,7 +18,9 @@ function files() {
     ...names.filter((n) => existsSync(/* turbopackIgnore: true */ location(n))),
   ];
 }
-export function backups() {
+function backupsSync() {
+  const state = current();
+  if (state) return Object.keys(state.archives).sort().reverse();
   return existsSync(/* turbopackIgnore: true */ location("backups"))
     ? readdirSync(/* turbopackIgnore: true */ location("backups"))
         .filter((n) => archive.test(n))
@@ -55,8 +58,32 @@ function snapshot(auto = false) {
   put("backups/" + name, bytes);
   return content;
 }
-export function download(name: string) {
-  return archive.test(name) && backups().includes(name)
+async function downloadSync(name: string) {
+  const state = current();
+  if (state) {
+    if (!archive.test(name) || !Object.hasOwn(state.archives, name))
+      return null;
+    const item = state.archives[name],
+      content: Record<string, string> = {};
+    for (const [key, value] of Object.entries(item.docs))
+      content[key] = Buffer.from(JSON.stringify(value)).toString("base64");
+    const entries = Object.entries(item.files);
+    for (let i = 0; i < entries.length; i += 5)
+      await Promise.all(
+        entries.slice(i, i + 5).map(async ([file, key]) => {
+          content["media/" + file] = (await bytes(key)).toString("base64");
+        }),
+      );
+    return gzipSync(
+      JSON.stringify({
+        format: 1,
+        content,
+        checksum: digest(JSON.stringify(content)),
+      }),
+      { level: 1 },
+    );
+  }
+  return archive.test(name) && backupsSync().includes(name)
     ? readFileSync(/* turbopackIgnore: true */ location("backups/" + name))
     : null;
 }
@@ -68,14 +95,22 @@ function apply(content: Record<string, string>) {
     if (!Object.hasOwn(content, name))
       rmSync(/* turbopackIgnore: true */ location(name), { force: true });
 }
-export function backupChange(data: FormData) {
+async function backupChangeSync(data: FormData) {
+  const state = current();
+  if (state)
+    return changeArchive(
+      state,
+      field(data, "action"),
+      field(data, "id"),
+      field(data, "confirm") === "on",
+    );
   const action = field(data, "action");
   if (action === "create") {
     snapshot();
     return "saved";
   }
   const id = field(data, "id");
-  if (!archive.test(id) || !data.has("confirm") || !backups().includes(id))
+  if (!archive.test(id) || !data.has("confirm") || !backupsSync().includes(id))
     return "invalid";
   if (action === "delete") {
     rmSync(/* turbopackIgnore: true */ location("backups/" + id));
@@ -84,7 +119,7 @@ export function backupChange(data: FormData) {
   if (action !== "restore") return "invalid";
   let content: Record<string, string>;
   try {
-    const raw = download(id)!;
+    const raw = (await downloadSync(id))!;
     const parsed = JSON.parse(gunzipSync(raw).toString("utf8"));
     content = parsed.content;
     if (
@@ -116,3 +151,7 @@ export function backupChange(data: FormData) {
   }
   return "restored";
 }
+
+export const backups = query(backupsSync);
+export const download = query(downloadSync);
+export const backupChange = mutate(backupChangeSync);

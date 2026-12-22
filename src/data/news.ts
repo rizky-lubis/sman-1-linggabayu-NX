@@ -1,5 +1,6 @@
 import "server-only";
-import { media } from "./media";
+import { query, mutate, current } from "./cloud";
+import { mediaSync as media } from "./media";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -32,7 +33,9 @@ const initial: Post[] = [
   },
 ];
 
-export function allPosts(): Post[] {
+function allPostsSync(): Post[] {
+  const state = current();
+  if (state) return (state.docs["posts.json"] as Post[]) ?? initial;
   try {
     return JSON.parse(readFileSync(file, "utf8"));
   } catch (error) {
@@ -41,16 +44,16 @@ export function allPosts(): Post[] {
   }
 }
 
-export function publishedPosts() {
-  return allPosts()
+function publishedPostsSync() {
+  return allPostsSync()
     .filter((p) => p.published)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // Single Node process. Keep the read, version check and atomic replacement synchronous.
-export function savePost(data: FormData) {
+function savePostSync(data: FormData) {
   const field = (name: string) => String(data.get(name) ?? "").trim();
-  const posts = allPosts();
+  const posts = allPostsSync();
   const slug = field("slug");
   const old = posts.find((p) => p.slug === slug);
   if (slug && (!old || old.version !== field("version"))) return "konflik";
@@ -92,6 +95,11 @@ export function savePost(data: FormData) {
     photoId: photoId || undefined,
     version: randomUUID(),
   };
+  const state = current();
+  if (state) {
+    state.docs["posts.json"] = [post, ...posts.filter((p) => p.slug !== slug)];
+    return post.published ? "terbit" : "draf";
+  }
   mkdirSync(folder, { recursive: true });
   const tmp = file + "." + post.version + ".tmp";
   writeFileSync(
@@ -109,3 +117,7 @@ export function dateLabel(date: string) {
     timeZone: "Asia/Jakarta",
   });
 }
+
+export const publishedPosts = query(publishedPostsSync);
+export const allPosts = query(allPostsSync);
+export const savePost = mutate(savePostSync);

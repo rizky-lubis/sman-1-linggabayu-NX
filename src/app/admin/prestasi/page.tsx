@@ -31,7 +31,7 @@ export default async function ManageAchievements({
 }) {
   if (!(await authorized())) redirect("/admin");
   const { edit, status } = await searchParams;
-  const list = achievements();
+  const list = await achievements();
   const selected = list.find((item) => item.id === edit);
   return (
     <section className="paper manage">

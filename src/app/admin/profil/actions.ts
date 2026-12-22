@@ -9,7 +9,7 @@ export async function updateProfile(data: FormData) {
   if (!isSection(section)) redirect("/admin/profil?status=invalid");
   let status;
   try {
-    status = saveProfile(section, data);
+    status = await saveProfile(section, data);
   } catch {
     status = "disk";
   }

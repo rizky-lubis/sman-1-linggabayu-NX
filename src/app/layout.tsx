@@ -10,12 +10,12 @@ import { profile } from "@/data/profile";
 import { media } from "@/data/media";
 import { photoUrl, defaults } from "@/data/photos";
 export const dynamic = "force-dynamic";
-function logoUrl() {
-  const logo = media().logo;
+async function logoUrl() {
+  const logo = (await media()).logo;
   return logo ? photoUrl(logo) : defaults.logo;
 }
-export function generateMetadata() {
-  const s = profile();
+export async function generateMetadata() {
+  const s = await profile();
   return {
     title: {
       default: s.name + " | " + s.region,
@@ -27,12 +27,16 @@ export function generateMetadata() {
       ", " +
       s.region +
       ".",
-    icons: { icon: logoUrl() },
+    icons: { icon: await logoUrl() },
   };
 }
-export default function Layout({ children }: { children: React.ReactNode }) {
-  const logo = logoUrl(),
-    school = profile();
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const logo = await logoUrl(),
+    school = await profile();
   return (
     <html lang="id" suppressHydrationWarning>
       <head>

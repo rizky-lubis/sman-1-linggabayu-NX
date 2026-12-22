@@ -30,7 +30,7 @@ export default async function ManageClubs({
 }) {
   if (!(await authorized())) redirect("/admin");
   const { edit, status, draft } = await searchParams;
-  const list = clubs();
+  const list = await clubs();
   const selected = list.find((item) => item.id === edit);
   const suggest = !edit && !list.some((c) => /pramuka/i.test(c.name));
   const pramuka = suggest && draft === "pramuka";

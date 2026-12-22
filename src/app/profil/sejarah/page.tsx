@@ -3,8 +3,8 @@ import Link from "next/link";
 import { profile } from "@/data/profile";
 import styles from "../profile.module.css";
 export const metadata = { title: "Sejarah sekolah" };
-export default function Page() {
-  const { history, name } = profile();
+export default async function Page() {
+  const { history, name } = await profile();
   const entries = history
     .trim()
     .split(/\r?\n\s*\r?\n/)

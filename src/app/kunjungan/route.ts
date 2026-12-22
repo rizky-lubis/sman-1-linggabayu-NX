@@ -6,6 +6,6 @@ export async function POST(req: Request) {
     !/^\d{4}-\d\d-\d\d\.[a-f\d]{32}$/.test(id)
   )
     return new Response(null, { status: 400 });
-  count(id);
+  await count(id);
   return new Response(null, { status: 204 });
 }

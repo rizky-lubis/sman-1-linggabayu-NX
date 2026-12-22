@@ -1,5 +1,12 @@
 import "server-only";
 import {
+  query,
+  mutate,
+  current as cloudState,
+  queueFile,
+  bytes,
+} from "./cloud";
+import {
   mkdirSync,
   readFileSync,
   writeFileSync,
@@ -28,7 +35,9 @@ const dir = path.join(
   "media",
 );
 const index = path.join(dir, "index.json");
-export function media(): Media {
+export function mediaSync(): Media {
+  const state = cloudState();
+  if (state) return (state.docs["media/index.json"] as Media) ?? { photos: [] };
   try {
     return JSON.parse(readFileSync(index, "utf8"));
   } catch (e) {
@@ -36,7 +45,7 @@ export function media(): Media {
     throw e;
   }
 }
-export function readPhoto(name: string) {
+async function readPhotoSync(name: string) {
   const match = /^([a-f0-9-]{36})(-sm)?\.webp$/.exec(name);
   if (!match) return null;
   const {
@@ -49,7 +58,7 @@ export function readPhoto(name: string) {
     facilities,
     clubs,
     achievements,
-  } = media();
+  } = mediaSync();
   if (
     !photos.some((p) => p.id === match[1]) &&
     !facilities?.some((f) => f.image === match[1]) &&
@@ -61,6 +70,8 @@ export function readPhoto(name: string) {
   )
     return null;
   try {
+    const state = cloudState();
+    if (state) return state.files[name] ? await bytes(state.files[name]) : null;
     return readFileSync(path.join(dir, name));
   } catch {
     return null;
@@ -100,13 +111,18 @@ async function convert(file: File, kind: string) {
 function removeFiles(id: string) {
   for (const suffix of [".webp", "-sm.webp"]) {
     try {
+      const state = cloudState();
+      if (state) {
+        delete state.files[id + suffix];
+        continue;
+      }
       rmSync(path.join(dir, id + suffix), { force: true });
     } catch {
       console.warn("Berkas media lama belum terhapus", id);
     }
   }
 }
-export async function changeMedia(data: FormData) {
+async function changeMediaSync(data: FormData) {
   const field = (n: string) => String(data.get(n) ?? "").trim();
   const kind = field("kind"),
     action = field("action"),
@@ -151,7 +167,7 @@ export async function changeMedia(data: FormData) {
     } else if (!id || kind !== "photo") return "image";
   }
   // Read again after conversion so concurrent edits cannot overwrite newer versions.
-  const current = media();
+  const current = mediaSync();
   const photo = current.photos.find((p) => p.id === id);
   if (
     kind === "photo"
@@ -173,6 +189,16 @@ export async function changeMedia(data: FormData) {
       });
     current.photos.sort((a, b) => b.date.localeCompare(a.date));
   } else current[kind] = removing ? undefined : next;
+  const store = cloudState();
+  if (store && kind === "photo" && id && (removing || next !== id)) {
+    const posts = store.docs["posts.json"] as
+      { photoId?: string; version: string }[] | undefined;
+    for (const article of posts ?? [])
+      if (article.photoId === id) {
+        article.photoId = removing ? undefined : next;
+        article.version = randomUUID();
+      }
+  }
   commitMedia(current, next, converted);
   if (id && (removing || converted)) removeFiles(id);
   return removing ? (kind === "photo" ? "deleted" : "reset") : "saved";
@@ -183,6 +209,15 @@ function commitMedia(
   next: string,
   converted: Awaited<ReturnType<typeof convert>>,
 ) {
+  const state = cloudState();
+  if (state) {
+    if (converted) {
+      queueFile(next + ".webp", converted.full);
+      if (converted.thumb) queueFile(next + "-sm.webp", converted.thumb);
+    }
+    state.docs["media/index.json"] = current;
+    return;
+  }
   mkdirSync(dir, { recursive: true });
   const temp = index + "." + randomUUID() + ".tmp";
   try {
@@ -209,13 +244,13 @@ export type Member = {
   image?: string;
 };
 
-export function staffList() {
-  return (media().staff ?? []).sort((a, b) =>
+function staffListSync() {
+  return (mediaSync().staff ?? []).sort((a, b) =>
     a.name.localeCompare(b.name, "id", { sensitivity: "base" }),
   );
 }
 
-export async function changeStaff(data: FormData) {
+async function changeStaffSync(data: FormData) {
   const get = (key: string) => String(data.get(key) ?? "").trim();
   const id = get("id"),
     version = get("version"),
@@ -250,7 +285,7 @@ export async function changeStaff(data: FormData) {
     if (!converted) return "image";
   }
   // Check the stored version after image processing, before committing synchronously.
-  const current = media();
+  const current = mediaSync();
   const staff = current.staff ?? [];
   const old = staff.find((m) => m.id === id);
   if (id && (!old || old.version !== version)) return "conflict";
@@ -280,22 +315,22 @@ type Facility = {
   image: string;
 };
 
-export function facilities() {
-  return (media().facilities ?? []).sort((a, b) =>
+function facilitiesSync() {
+  return (mediaSync().facilities ?? []).sort((a, b) =>
     a.name.localeCompare(b.name, "id", { numeric: true, sensitivity: "base" }),
   );
 }
 
 type Club = Facility & { advisor: string; schedule: string };
-export function clubs() {
-  return (media().clubs ?? []).sort((a, b) =>
+function clubsSync() {
+  return (mediaSync().clubs ?? []).sort((a, b) =>
     a.name.localeCompare(b.name, "id", { numeric: true, sensitivity: "base" }),
   );
 }
-export function changeFacility(data: FormData) {
+function changeFacilitySync(data: FormData) {
   return changeListing(data, "facilities");
 }
-export function changeClub(data: FormData) {
+function changeClubSync(data: FormData) {
   return changeListing(data, "clubs");
 }
 async function changeListing(
@@ -354,7 +389,7 @@ async function changeListing(
     }
     if (!converted) return "image";
   }
-  const current = media();
+  const current = mediaSync();
   const list = current[collection] ?? [];
   const old = list.find((f) => f.id === id);
   if (id && (!old || old.version !== field("version"))) return "conflict";
@@ -401,12 +436,24 @@ export type Achievement = Pick<Facility, "id" | "version" | "image"> & {
   level: string;
   date: string;
 };
-export function achievements() {
-  return (media().achievements ?? []).sort(
+function achievementsSync() {
+  return (mediaSync().achievements ?? []).sort(
     (a, b) =>
       b.date.localeCompare(a.date) || a.student.localeCompare(b.student, "id"),
   );
 }
-export function changeAchievement(data: FormData) {
+function changeAchievementSync(data: FormData) {
   return changeListing(data, "achievements");
 }
+
+export const staffList = query(staffListSync);
+export const facilities = query(facilitiesSync);
+export const clubs = query(clubsSync);
+export const achievements = query(achievementsSync);
+export const media = query(mediaSync);
+export const readPhoto = query(readPhotoSync);
+export const changeMedia = mutate(changeMediaSync);
+export const changeStaff = mutate(changeStaffSync);
+export const changeFacility = mutate(changeFacilitySync);
+export const changeClub = mutate(changeClubSync);
+export const changeAchievement = mutate(changeAchievementSync);

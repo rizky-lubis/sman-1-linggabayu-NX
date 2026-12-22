@@ -11,7 +11,7 @@ export default async function Users({
 }) {
   if (!(await allowed("owner"))) redirect("/admin");
   const { edit, status } = await searchParams,
-    list = accounts(),
+    list = await accounts(),
     user = list.find((a) => a.id === edit);
   return (
     <section className="paper manage work">

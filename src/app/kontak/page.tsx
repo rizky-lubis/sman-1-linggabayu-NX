@@ -4,8 +4,8 @@ import { profile } from "@/data/profile";
 import Draft from "./Draft";
 import styles from "../profil/profile.module.css";
 export const metadata = { title: "Hubungi kami" };
-export default function Page() {
-  const s = profile();
+export default async function Page() {
+  const s = await profile();
   return (
     <SchoolPage title="Hubungi kami">
       <section className={styles.vision + " infoBanner"}>

@@ -30,7 +30,7 @@ export default async function ManageFacilities({
 }) {
   if (!(await authorized())) redirect("/admin");
   const { edit, status } = await searchParams;
-  const list = facilities();
+  const list = await facilities();
   const selected = list.find((f) => f.id === edit);
   return (
     <section className="paper manage facilityAdmin">

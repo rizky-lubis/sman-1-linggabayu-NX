@@ -46,8 +46,8 @@ export default async function Editor({
     isSection(bagian) || bagian === "portrait" || bagian === "about"
       ? bagian
       : "identitas";
-  const p = profile();
-  const images = media();
+  const p = await profile();
+  const images = await media();
   const tabs = {
     ...sections,
     portrait: "Foto kepala sekolah",

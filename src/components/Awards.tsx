@@ -4,8 +4,8 @@ import { achievements, type Achievement } from "@/data/media";
 import { photoUrl } from "@/data/photos";
 import { dateLabel } from "@/data/news";
 
-export function LatestAwards() {
-  const items = achievements().slice(0, 3);
+export async function LatestAwards() {
+  const items = (await achievements()).slice(0, 3);
   if (!items.length) return null;
   return (
     <section className="wrap stories">
